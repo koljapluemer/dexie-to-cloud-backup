@@ -1,17 +1,50 @@
 {
   "name": "dexie-to-cloud-backup",
-  "version": "0.0.1",
-  "description": "backup dexie-js databases to user-space cloud services such as Google Drive",
+  "version": "0.1.0",
+  "description": "Backup Dexie.js databases to cloud storage providers like Google Drive with automatic serialization and type safety",
   "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
-  "scripts": {
-    "build": "tsup src/index.ts --dts"
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
   },
-  "keywords": [],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "dexie",
+    "dexiejs",
+    "backup",
+    "cloud",
+    "google-drive",
+    "indexeddb",
+    "database",
+    "sync",
+    "storage"
+  ],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/dexie-to-cloud-backup.git"
+  },
+  "peerDependencies": {
+    "dexie": "^3.0.0 || ^4.0.0"
+  },
   "devDependencies": {
+    "@types/node": "^20.0.0",
+    "dexie": "^4.0.0",
     "tsup": "^8.5.0",
     "typescript": "^5.9.3"
   }
